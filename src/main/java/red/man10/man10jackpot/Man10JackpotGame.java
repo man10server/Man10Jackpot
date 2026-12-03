@@ -32,7 +32,7 @@ public class Man10JackpotGame {
         ItemStack buyTickets = new ItemStack(Material.PAPER);
         ItemMeta buyTicketsMeta = buyTickets.getItemMeta();
         buyTicketsMeta.setDisplayName("§a§lベット");
-        buyTicketsMeta.addEnchant(Enchantment.PROTECTION_ENVIRONMENTAL,1,true);
+        buyTicketsMeta.addEnchant(Enchantment.PROTECTION,1,true);
         buyTickets.setItemMeta(buyTicketsMeta);
         inv.setItem(49,buyTickets);
 

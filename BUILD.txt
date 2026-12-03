@@ -1,0 +1,27 @@
+Man10Jackpot - Minecraft 1.21.8
+
+Build with JDK 21 or newer and Maven:
+  mvn clean package
+Output: target/Man10Jackpot-1.0-SNAPSHOT.jar
+
+Runtime: Spigot/Paper 1.21.8, Java 21+, Vault and a Vault economy provider.
+Configure the existing MySQL settings in config.yml.
+
+McUtils is bundled from the local Man10Raid/libs/McUtils-1.0-SNAPSHOT.jar
+(copy unchanged, versioned here as 1.0-local in the libs Maven repository).
+The original IntelliJ-only McUtils dependency is now resolved by Maven.
+BannerDictionary and SBannerItemStack source overrides originate from the
+local McUtils project and update removed PatternType/ItemFlag constants.
+Shade excludes the original two classes so the replacements are packaged.
+No separate McUtils plugin installation is required.
+
+Compatibility changes:
+- Compile against Spigot API 1.21.8 and emit Java 21 bytecode.
+- Use Bukkit PlayerProfile/PlayerTextures instead of reflective skull fields.
+- Update the protection enchantment and banner API names.
+- Declare the existing Vault runtime dependency in plugin.yml.
+
+Validation: Maven package and a temporary isolated Paper 1.21.8 smoke test.
+The smoke test checks textured heads, item metadata, all numeric banners,
+and NumericInputMenu rendering. Live betting, economy and MySQL operations
+require testing with the deployment server's configured services.
